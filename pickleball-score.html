@@ -2059,7 +2059,7 @@
             const winner = matchState.t1Wins > matchState.t2Wins ? currentMatch.t1Name : currentMatch.t2Name;
             const details = matchState.results.join(' | ');
             const finalScoreDisplay = currentMatch.format === 1 ? `${matchState.t1Score} - ${matchState.t2Score}` : `${matchState.t1Wins} - ${matchState.t2Wins}`;
-            $('reportText').innerText = `【Pickle球 认证结算单】\n编号: ${currentMatch.id} | 场地: ${currentMatch.court}\n------------------------\n⚔️ ${currentMatch.t1Name} [${matchState.t1Wins}]\n⚔️ ${currentMatch.t2Name} [${matchState.t2Wins}]\n\n赛果: ${finalScoreDisplay}\n比分明细: ${details}\n\n🏆 决胜方: ${winner}\n👨‍⚖️ 执裁人: ${currentMatch.ref}\n开赛时间: ${formatMatchTime(matchState.startedAt)}\n结束时间: ${formatMatchTime(matchState.endedAt, matchPhase === "finalized" ? "未记录" : "待确认赛果")}`;
+            $('reportText').textContent = `【Pickle球 认证结算单】\n编号: ${currentMatch.id} | 场地: ${currentMatch.court}\n------------------------\n⚔️ ${currentMatch.t1Name} [${matchState.t1Wins}]\n⚔️ ${currentMatch.t2Name} [${matchState.t2Wins}]\n\n赛果: ${finalScoreDisplay}\n比分明细: ${details}\n\n🏆 决胜方: ${winner}\n👨‍⚖️ 执裁人: ${currentMatch.ref}\n开赛时间: ${formatMatchTime(matchState.startedAt)}\n结束时间: ${formatMatchTime(matchState.endedAt, matchPhase === "finalized" ? "未记录" : "待确认赛果")}`;
             $('finalScore').innerText = finalScoreDisplay;
         }
 
